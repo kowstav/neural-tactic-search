@@ -137,7 +137,7 @@ def runCore (env : Environment) (currNs : Name) (openNs : Array Name) (x : CoreM
   let ctx : Core.Context := {
     fileName := "<tracer>"
     fileMap := FileMap.ofString ""
-    maxHeartbeats := 800000
+    maxHeartbeats := 400000000
     currNamespace := currNs
     openDecls := openNs.toList.map (fun ns => OpenDecl.simple ns [])
   }

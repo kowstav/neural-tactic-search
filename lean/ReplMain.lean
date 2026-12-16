@@ -30,7 +30,7 @@ def runCore (env : Environment) (openNs : Array String) (x : CoreM α) : IO (Exc
   let ctx : Core.Context := {
     fileName := "<repl>"
     fileMap := FileMap.ofString ""
-    maxHeartbeats := 250000
+    maxHeartbeats := 200000000
     openDecls := openNs.toList.filterMap (fun s =>
       if s.startsWith "TacticBench." then some (OpenDecl.simple s.toName []) else none)
   }
