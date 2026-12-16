@@ -71,6 +71,16 @@ def parseModuleSource (modName : Name) (relPath : System.FilePath) (content : St
     i := i + 1
   return { modName, relPath, timestamp, split, theorems }
 
+def parseTacticSeqStr (env : Environment) (tacStr : String) : Except String Syntax :=
+  let wrapped := "by\n  " ++ tacStr
+  match Parser.runParserCategory env `term wrapped "<tracer>" with
+  | .ok stx =>
+      if stx.getKind == ``Lean.Parser.Term.byTactic then
+        .ok stx[1]
+      else
+        .error s!"Unexpected tactic AST kind {stx.getKind} for: {tacStr}"
+  | .error err => .error err
+
 def formatGoals (goals : List MVarId) : MetaM String := do
   if goals.isEmpty then
     return "no goals"
@@ -120,7 +130,7 @@ def traceTheorem (env : Environment) (modName : Name) (openNs : Array Name) (ful
       | none => #[]
     let mut tacStxs : Array Syntax := #[]
     for tacStr in tactics do
-      match Parser.runParserCategory env `tactic tacStr "<tracer>" with
+      match parseTacticSeqStr env tacStr with
       | .ok stx => tacStxs := tacStxs.push stx
       | .error err => throwError "Tactic parse failed ({tacStr}): {err}"
 

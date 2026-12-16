@@ -87,12 +87,22 @@ def dedupStrings (xs : Array String) : Array String := Id.run do
 def onlyStandardAxioms (axioms : Array Name) : Bool :=
   axioms.all (fun a => standardAxioms.contains a)
 
+def parseTacticSeqStr (env : Environment) (tacStr : String) : Except String Syntax :=
+  let wrapped := "by\n  " ++ tacStr
+  match Parser.runParserCategory env `term wrapped "<repl-tactic>" with
+  | .ok stx =>
+      if stx.getKind == ``Lean.Parser.Term.byTactic then
+        .ok stx[1]
+      else
+        .error s!"Unexpected tactic AST kind {stx.getKind} for: {tacStr}"
+  | .error err => .error err
+
 def runTacticSequence (env : Environment) (openNs : Array String) (stmtStr : String) (tactics : Array String)
     (forbidden : Array String) : IO Json := do
   let res ← runCore env openNs do
     let mut tacStxs : Array Syntax := #[]
     for tacStr in tactics do
-      match Parser.runParserCategory env `tactic tacStr "<repl-tactic>" with
+      match parseTacticSeqStr env tacStr with
       | .ok stx => tacStxs := tacStxs.push stx
       | .error err => throwError "Tactic syntax error ({tacStr}): {err}"
 
