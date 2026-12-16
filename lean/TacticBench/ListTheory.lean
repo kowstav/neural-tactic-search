@@ -66,7 +66,7 @@ theorem lst_sumList_append_symm (xs ys : List Nat) : sumList (xs ++ ys) = sumLis
 
 theorem lst_pairWeight_sumList (xs : List Nat) (w y : Nat) : pairWeight w (sumList xs) y = sumList (xs.map (fun x => w * x)) + y := by
   unfold pairWeight
-  induction xs with | nil => simp [sumList] | cons h t ih => simp [sumList, ih]; ring
+  induction xs with | nil => simp [sumList] | cons h t ih => rw [List.map_cons, sumList, sumList, Nat.mul_add, Nat.add_assoc, ih]; ring
 
 theorem lst_sumList_range_succ (n : Nat) : sumList (List.range (n + 1)) = sumList (List.range n) + n := by
   rw [List.range_succ, lst_sumList_append, lst_sumList_singleton]
