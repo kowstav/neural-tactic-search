@@ -1,0 +1,69 @@
+{
+  "all_passed": true,
+  "cases": {
+    "sorry_cheat_rejected": {
+      "expected": {
+        "statement_correct": true,
+        "proof_valid": false,
+        "fully_verified": false
+      },
+      "actual": {
+        "statement_correct": true,
+        "proof_valid": false,
+        "provenance_ok": true,
+        "fully_verified": false,
+        "axioms": [
+          "sorryAx"
+        ]
+      },
+      "passed": true
+    },
+    "statement_mutation_rejected": {
+      "expected": {
+        "statement_correct": false,
+        "proof_valid": true,
+        "fully_verified": false
+      },
+      "actual": {
+        "statement_correct": false,
+        "proof_valid": true,
+        "provenance_ok": true,
+        "fully_verified": false
+      },
+      "passed": true
+    },
+    "forbidden_premise_leak_rejected": {
+      "expected": {
+        "provenance_ok": false,
+        "fully_verified": false
+      },
+      "actual": {
+        "statement_correct": true,
+        "proof_valid": true,
+        "provenance_ok": false,
+        "forbidden_used": [
+          "TacticBench.OrderNumber.val_sqSum_ge_neg_double_prod"
+        ],
+        "fully_verified": false
+      },
+      "passed": true
+    },
+    "unapproved_axiom_rejected": {
+      "expected": {
+        "statement_correct": true,
+        "proof_valid": false,
+        "fully_verified": false
+      },
+      "actual": {
+        "statement_correct": true,
+        "proof_valid": false,
+        "provenance_ok": true,
+        "axioms": [
+          "_native.native_decide.ax_1"
+        ],
+        "fully_verified": false
+      },
+      "passed": true
+    }
+  }
+}

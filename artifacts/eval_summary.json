@@ -1,0 +1,345 @@
+{
+  "model_id": "Qwen/Qwen2.5-Coder-0.5B",
+  "device": "cuda",
+  "budget": {
+    "max_tokens": 512,
+    "max_time_s": 15.0,
+    "max_expansions": 48,
+    "beam_width": 4,
+    "max_depth": 8,
+    "top_k_premises": 8
+  },
+  "dense_retriever_fit_loss": 0.0,
+  "retrieval_metrics": {
+    "val": {
+      "evaluated_theorems": 0,
+      "mrr": 0.0,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0
+    },
+    "test": {
+      "evaluated_theorems": 0,
+      "mrr": 0.0,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0
+    }
+  },
+  "train_logs": {
+    "sft_lora": {
+      "num_examples": 224,
+      "epochs": 6,
+      "epoch_losses": [
+        1.3302,
+        0.691,
+        0.4007,
+        0.2959,
+        0.2255,
+        0.1742
+      ],
+      "train_wall_s": 349.639,
+      "adapter_dir": "checkpoints/sft-lora"
+    },
+    "vf_collection": {
+      "train_searched": 78,
+      "train_solved_verified": 25,
+      "collected_transitions": 66
+    },
+    "vf_search_lora": {
+      "num_examples": 290,
+      "epochs": 6,
+      "epoch_losses": [
+        1.3641,
+        0.5818,
+        0.3694,
+        0.2732,
+        0.1812,
+        0.1256
+      ],
+      "train_wall_s": 452.644,
+      "adapter_dir": "checkpoints/vf-search-lora"
+    }
+  },
+  "val_results": [
+    {
+      "variant": "retrieval-only",
+      "total_theorems": 18,
+      "solved_count": 2,
+      "solve_rate_pct": 11.11,
+      "mean_attempts": 16.44,
+      "mean_expansions": 4.17,
+      "mean_tokens_all": 48.8,
+      "mean_tokens_per_solved_proof": 14.5,
+      "eval_wall_s": 56.07,
+      "train_wall_s": 0.0,
+      "total_compute_s": 56.07,
+      "failure_modes": {
+        "TACTIC_FAILED": 16
+      }
+    },
+    {
+      "variant": "base-zero-shot",
+      "total_theorems": 18,
+      "solved_count": 0,
+      "solve_rate_pct": 0.0,
+      "mean_attempts": 2.28,
+      "mean_expansions": 1.0,
+      "mean_tokens_all": 72.9,
+      "mean_tokens_per_solved_proof": null,
+      "eval_wall_s": 26.05,
+      "train_wall_s": 0.0,
+      "total_compute_s": 26.05,
+      "failure_modes": {
+        "SYNTAX_ERROR": 18
+      }
+    },
+    {
+      "variant": "sft-lora",
+      "total_theorems": 18,
+      "solved_count": 4,
+      "solve_rate_pct": 22.22,
+      "mean_attempts": 21.17,
+      "mean_expansions": 5.67,
+      "mean_tokens_all": 304.1,
+      "mean_tokens_per_solved_proof": 127.0,
+      "eval_wall_s": 138.41,
+      "train_wall_s": 349.64,
+      "total_compute_s": 488.05,
+      "failure_modes": {
+        "TACTIC_FAILED": 4,
+        "TOKEN_BUDGET": 4,
+        "SYNTAX_ERROR": 6
+      }
+    },
+    {
+      "variant": "vf-search-lora",
+      "total_theorems": 18,
+      "solved_count": 3,
+      "solve_rate_pct": 16.67,
+      "mean_attempts": 18.22,
+      "mean_expansions": 5.33,
+      "mean_tokens_all": 371.9,
+      "mean_tokens_per_solved_proof": 297.3,
+      "eval_wall_s": 135.55,
+      "train_wall_s": 802.28,
+      "total_compute_s": 937.83,
+      "failure_modes": {
+        "TOKEN_BUDGET": 8,
+        "SYNTAX_ERROR": 4,
+        "TACTIC_FAILED": 3
+      }
+    }
+  ],
+  "test_results": [
+    {
+      "variant": "retrieval-only",
+      "total_theorems": 24,
+      "solved_count": 3,
+      "solve_rate_pct": 12.5,
+      "mean_attempts": 15.17,
+      "mean_expansions": 3.88,
+      "mean_tokens_all": 47.2,
+      "mean_tokens_per_solved_proof": 29.3,
+      "eval_wall_s": 61.35,
+      "train_wall_s": 0.0,
+      "total_compute_s": 61.35,
+      "failure_modes": {
+        "TACTIC_FAILED": 21
+      }
+    },
+    {
+      "variant": "base-zero-shot",
+      "total_theorems": 24,
+      "solved_count": 0,
+      "solve_rate_pct": 0.0,
+      "mean_attempts": 3.0,
+      "mean_expansions": 1.0,
+      "mean_tokens_all": 96.0,
+      "mean_tokens_per_solved_proof": null,
+      "eval_wall_s": 34.94,
+      "train_wall_s": 0.0,
+      "total_compute_s": 34.94,
+      "failure_modes": {
+        "SYNTAX_ERROR": 24
+      }
+    },
+    {
+      "variant": "sft-lora",
+      "total_theorems": 24,
+      "solved_count": 8,
+      "solve_rate_pct": 33.33,
+      "mean_attempts": 14.92,
+      "mean_expansions": 4.17,
+      "mean_tokens_all": 245.1,
+      "mean_tokens_per_solved_proof": 150.8,
+      "eval_wall_s": 160.62,
+      "train_wall_s": 349.64,
+      "total_compute_s": 510.25,
+      "failure_modes": {
+        "TIME_BUDGET": 2,
+        "TACTIC_FAILED": 5,
+        "SYNTAX_ERROR": 6,
+        "TOKEN_BUDGET": 3
+      }
+    },
+    {
+      "variant": "vf-search-lora",
+      "total_theorems": 24,
+      "solved_count": 5,
+      "solve_rate_pct": 20.83,
+      "mean_attempts": 14.83,
+      "mean_expansions": 4.58,
+      "mean_tokens_all": 299.8,
+      "mean_tokens_per_solved_proof": 136.4,
+      "eval_wall_s": 171.86,
+      "train_wall_s": 802.28,
+      "total_compute_s": 974.14,
+      "failure_modes": {
+        "TOKEN_BUDGET": 8,
+        "SYNTAX_ERROR": 8,
+        "TACTIC_FAILED": 3
+      }
+    }
+  ],
+  "ablations": [
+    {
+      "variant": "ablation-no-premises",
+      "total_theorems": 24,
+      "solved_count": 6,
+      "solve_rate_pct": 25.0,
+      "mean_attempts": 12.29,
+      "mean_expansions": 3.83,
+      "mean_tokens_all": 290.3,
+      "mean_tokens_per_solved_proof": 246.0,
+      "eval_wall_s": 118.22,
+      "train_wall_s": 0.0,
+      "total_compute_s": 118.22,
+      "failure_modes": {
+        "TACTIC_FAILED": 10,
+        "SYNTAX_ERROR": 4,
+        "TOKEN_BUDGET": 4
+      }
+    },
+    {
+      "variant": "ablation-greedy-b1",
+      "total_theorems": 24,
+      "solved_count": 4,
+      "solve_rate_pct": 16.67,
+      "mean_attempts": 3.25,
+      "mean_expansions": 3.25,
+      "mean_tokens_all": 29.5,
+      "mean_tokens_per_solved_proof": 10.5,
+      "eval_wall_s": 43.14,
+      "train_wall_s": 0.0,
+      "total_compute_s": 43.14,
+      "failure_modes": {
+        "TACTIC_FAILED": 19,
+        "SYNTAX_ERROR": 1
+      }
+    },
+    {
+      "variant": "ablation-tok-128",
+      "total_theorems": 24,
+      "solved_count": 3,
+      "solve_rate_pct": 12.5,
+      "mean_attempts": 6.17,
+      "mean_expansions": 2.42,
+      "mean_tokens_all": 132.2,
+      "mean_tokens_per_solved_proof": 113.7,
+      "eval_wall_s": 90.63,
+      "train_wall_s": 0.0,
+      "total_compute_s": 90.63,
+      "failure_modes": {
+        "TOKEN_BUDGET": 21
+      }
+    },
+    {
+      "variant": "ablation-tok-256",
+      "total_theorems": 24,
+      "solved_count": 5,
+      "solve_rate_pct": 20.83,
+      "mean_attempts": 9.71,
+      "mean_expansions": 3.42,
+      "mean_tokens_all": 210.4,
+      "mean_tokens_per_solved_proof": 136.4,
+      "eval_wall_s": 132.03,
+      "train_wall_s": 0.0,
+      "total_compute_s": 132.03,
+      "failure_modes": {
+        "TOKEN_BUDGET": 13,
+        "SYNTAX_ERROR": 5,
+        "TACTIC_FAILED": 1
+      }
+    }
+  ],
+  "adversarial_audit": {
+    "all_passed": true,
+    "cases": {
+      "sorry_cheat_rejected": {
+        "expected": {
+          "statement_correct": true,
+          "proof_valid": false,
+          "fully_verified": false
+        },
+        "actual": {
+          "statement_correct": true,
+          "proof_valid": false,
+          "provenance_ok": true,
+          "fully_verified": false,
+          "axioms": [
+            "sorryAx"
+          ]
+        },
+        "passed": true
+      },
+      "statement_mutation_rejected": {
+        "expected": {
+          "statement_correct": false,
+          "proof_valid": true,
+          "fully_verified": false
+        },
+        "actual": {
+          "statement_correct": false,
+          "proof_valid": true,
+          "provenance_ok": true,
+          "fully_verified": false
+        },
+        "passed": true
+      },
+      "forbidden_premise_leak_rejected": {
+        "expected": {
+          "provenance_ok": false,
+          "fully_verified": false
+        },
+        "actual": {
+          "statement_correct": true,
+          "proof_valid": true,
+          "provenance_ok": false,
+          "forbidden_used": [
+            "TacticBench.OrderNumber.val_sqSum_ge_neg_double_prod"
+          ],
+          "fully_verified": false
+        },
+        "passed": true
+      },
+      "unapproved_axiom_rejected": {
+        "expected": {
+          "statement_correct": true,
+          "proof_valid": false,
+          "fully_verified": false
+        },
+        "actual": {
+          "statement_correct": true,
+          "proof_valid": false,
+          "provenance_ok": true,
+          "axioms": [
+            "_native.native_decide.ax_1"
+          ],
+          "fully_verified": false
+        },
+        "passed": true
+      }
+    }
+  }
+}

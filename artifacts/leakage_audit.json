@@ -1,0 +1,170 @@
+{
+  "audit_passed": true,
+  "reverse_dep_leaks": [],
+  "temporal_leaks": [],
+  "provenance_violations": [],
+  "split_overlap_leaks": [],
+  "near_duplicate_threshold": 0.85,
+  "near_duplicates_count": 7,
+  "near_duplicates": [
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_oddSum_plus_arith_parity",
+      "closest_train": "TacticBench.NatArith.nat_arithSum_double",
+      "jaccard": 0.8889
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_sumList_double_reverse",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_map_double",
+      "jaccard": 0.9091
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_doubleAdd_arith_step",
+      "closest_train": "TacticBench.NatArith.nat_doubleAdd_twice_arith",
+      "jaccard": 0.9
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_cauchy_unit_diag",
+      "closest_train": "TacticBench.AlgebraCore.alg_cauchy_2d",
+      "jaccard": 0.9
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_am_gm_four_sum",
+      "closest_train": "TacticBench.AlgebraCore.alg_sqSum_ge_double_prod",
+      "jaccard": 0.875
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_sumList_map_add_reverse",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_map_add_const",
+      "jaccard": 0.9231
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_sumList_append_symm_reverse",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_append",
+      "jaccard": 0.875
+    }
+  ],
+  "test_vs_train_jaccard_mean": 0.748,
+  "test_vs_train_jaccard_max": 0.9231,
+  "per_test_similarity": [
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_sqSum_abs_prod_bound",
+      "closest_train": "TacticBench.AlgebraCore.alg_sqSum_ge_double_prod",
+      "jaccard": 0.7778
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_quadForm_neg_shift",
+      "closest_train": "TacticBench.AlgebraCore.alg_quadForm_eq_sq",
+      "jaccard": 0.75
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_oddSum_plus_arith_parity",
+      "closest_train": "TacticBench.NatArith.nat_arithSum_double",
+      "jaccard": 0.8889
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_sumList_double_reverse",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_map_double",
+      "jaccard": 0.9091
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_doubleAdd_arith_step",
+      "closest_train": "TacticBench.NatArith.nat_doubleAdd_twice_arith",
+      "jaccard": 0.9
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_sumList_replicate_append",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_replicate",
+      "jaccard": 0.8
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_cauchy_unit_diag",
+      "closest_train": "TacticBench.AlgebraCore.alg_cauchy_2d",
+      "jaccard": 0.9
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_am_gm_four_sum",
+      "closest_train": "TacticBench.AlgebraCore.alg_sqSum_ge_double_prod",
+      "jaccard": 0.875
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_cubeSum_neg_cancel",
+      "closest_train": "TacticBench.AlgebraCore.alg_cubeSum_factor",
+      "jaccard": 0.5556
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_arithSum_square_diff",
+      "closest_train": "TacticBench.NatArith.nat_arithSum_double",
+      "jaccard": 0.7778
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_linBlend_sum_zero",
+      "closest_train": "TacticBench.NatArith.nat_mul_cancel_add",
+      "jaccard": 0.6
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_sumList_range_oddSum_rel",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_range_eq",
+      "jaccard": 0.8333
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_pairWeight_reverse_list",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_reverse",
+      "jaccard": 0.6667
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_doubleAdd_mono_sumList",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_append",
+      "jaccard": 0.5
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_cauchy_three_four_five",
+      "closest_train": "TacticBench.AlgebraCore.alg_sqSum_ge_double_prod",
+      "jaccard": 0.5455
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_sqSum_add_eq_zero_iff",
+      "closest_train": "TacticBench.Foundations.fnd_sqSum_symm",
+      "jaccard": 0.625
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_sumList_map_add_reverse",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_map_add_const",
+      "jaccard": 0.9231
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_oddSum_double_ge_arith",
+      "closest_train": "TacticBench.NatArith.nat_arithSum_double",
+      "jaccard": 0.6
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_quadForm_triangle_bound",
+      "closest_train": "TacticBench.AlgebraCore.alg_quadForm_nonneg",
+      "jaccard": 0.75
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_arithSum_doubleAdd_chain",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_range_eq",
+      "jaccard": 0.7692
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_linBlend_scale_neg",
+      "closest_train": "TacticBench.AlgebraCore.alg_linBlend_scale",
+      "jaccard": 0.6667
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_sumList_append_symm_reverse",
+      "closest_train": "TacticBench.ListTheory.lst_sumList_append",
+      "jaccard": 0.875
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_doubleAdd_parity_sum",
+      "closest_train": "TacticBench.NatArith.nat_doubleAdd_parity_decomp",
+      "jaccard": 0.75
+    },
+    {
+      "test_theorem": "TacticBench.HeldoutFrontier.tst_pairWeight_sumList_append",
+      "closest_train": "TacticBench.ListTheory.lst_pairWeight_sumList",
+      "jaccard": 0.7143
+    }
+  ]
+}

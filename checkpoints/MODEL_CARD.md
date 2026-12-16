@@ -1,8 +1,8 @@
 # LoRA Adapter Checkpoints & License Provenance
 
 - **Base Model**: `Qwen/Qwen2.5-Coder-0.5B` (License: Apache-2.0, Alibaba Cloud)
-- **Adapters**:
-  - `checkpoints/sft-lora/`: Stage-1 supervised LoRA fine-tuned strictly on `train` split transitions (`<= 2025-05-05`), conditioned on proof goal states and top-k retrieved permitted premises `P(tau)`.
-  - `checkpoints/vf-search-lora/`: Stage-2 verifier-filtered LoRA fine-tuned on Stage-1 SFT transitions combined with bounded best-first search trajectories over `train` verified by the Lean 4 kernel (`statement_correct && proof_valid && provenance_ok`).
-- **Training Split Guarantee**: Zero `val` (`OrderNumber`, `2025-07-18`) or `test` (`HeldoutFrontier`, `2025-10-01`) declarations or premises are ever included in SFT training, search trace collection, or retrieval indexing during training.
-- **License**: All released LoRA adapters and code in this repository are released under `Apache-2.0`.
+- **Adapters (trained on Colab NVIDIA Tesla T4, FP32, `r=8`, `alpha=16`, `dropout=0.05`, target modules `q_proj, k_proj, v_proj, o_proj`)**:
+  - `checkpoints/sft-lora/`: Stage-1 supervised LoRA fine-tuned strictly on `train` split transitions (`224` examples across `78` theorems `<= 2025-05-05`, `6` epochs, LR `3e-4`, final loss `0.1742`, train wall `349.64s`, `adapter_model.safetensors = 4.35 MB`). Achieves **8 / 24 (`33.33%`)** on held-out `test` and **4 / 18 (`22.22%`)** on `val`.
+  - `checkpoints/vf-search-lora/`: Stage-2 verifier-filtered LoRA fine-tuned on Stage-1 SFT (`224`) + `66` kernel-verified best-first search transitions from `25` solved `train` proofs (`290` examples total, `6` epochs, LR `2e-4`, final loss `0.1256`, cumulative train wall `802.28s`, `adapter_model.safetensors = 4.35 MB`). Achieves **5 / 24 (`20.83%`)** on held-out `test` with lower tokens per solved proof (`136.4` vs `150.8`).
+- **Training Split Guarantee**: Zero `val` (`OrderNumber`, `2025-07-18`) or `test` (`HeldoutFrontier`, `2025-10-01`) declarations or premises are ever included in SFT training, search trace collection, or retrieval indexing during training (`0` reverse-dependency, temporal, provenance, or overlap leaks in `artifacts/leakage_audit.json`).
+- **License**: All released LoRA adapters and code in this repository are released under `Apache-2.0` (`tokenizer.json` excluded to keep checkpoint artifacts compact; load tokenizer from `Qwen/Qwen2.5-Coder-0.5B`).
