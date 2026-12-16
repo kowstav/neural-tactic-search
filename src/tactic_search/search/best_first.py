@@ -50,6 +50,7 @@ class SearchResult:
     wall_time_s: float = 0.0
     failure_mode: str = "NONE"
     trace: List[dict] = field(default_factory=list)
+    last_error: Optional[str] = None
 
 
 class BestFirstSearcher:
@@ -88,6 +89,7 @@ class BestFirstSearcher:
         tactic_failures = 0
         provenance_hits = 0
         last_stop_reason = "TACTIC_FAILED"
+        last_error: Optional[str] = None
 
         while pq:
             elapsed = time.perf_counter() - t0
@@ -137,6 +139,8 @@ class BestFirstSearcher:
                     continue
 
                 if not sr.ok:
+                    if sr.error:
+                        last_error = str(sr.error)[:240]
                     if sr.error and "syntax" in sr.error.lower():
                         syntax_errors += 1
                     else:
@@ -219,4 +223,5 @@ class BestFirstSearcher:
             tokens_used=tokens_used,
             wall_time_s=wall,
             failure_mode=last_stop_reason,
+            last_error=last_error,
         )

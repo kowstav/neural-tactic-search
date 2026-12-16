@@ -68,10 +68,11 @@ def evaluate_variant(
     for idx, thm in enumerate(theorems, 1):
         res = searcher.search_theorem(thm)
         results.append(res)
+        err_note = f" err={res.last_error!r}" if (not res.fully_verified and res.expansions <= 1 and res.last_error) else ""
         print(
             f"[eval:{variant}] [{idx}/{n_total}] {thm['short_name']}: "
             f"solved={res.fully_verified} mode={res.failure_mode} "
-            f"att={res.attempts} exp={res.expansions} tok={res.tokens_used} t={res.wall_time_s}s",
+            f"att={res.attempts} exp={res.expansions} tok={res.tokens_used} t={res.wall_time_s}s{err_note}",
             flush=True,
         )
 

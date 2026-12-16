@@ -156,6 +156,10 @@ class LeanReplClient:
             imp_key = ""
         else:
             imp_key = ",".join(payload.get("imports", []))
+            if self._seen_import_keys and imp_key not in self._seen_import_keys:
+                # Never call importModules twice in one Lean process with different imports.
+                self.close()
+                self.start()
             if imp_key not in self._seen_import_keys:
                 eff_timeout = max(timeout_s or self.timeout_s, 60.0)
             else:
