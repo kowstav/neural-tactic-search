@@ -83,7 +83,10 @@ theorem tst_doubleAdd_mono_sumList (xs ys : List Nat) (b1 b2 : Nat) : b1 ≤ b2 
 theorem tst_cauchy_three_four_five (x y : Int) : (4 * x - 3 * y) * (4 * x - 3 * y) ≤ 25 * sqSum x y := by
   have h := alg_cauchy_2d 4 (-3) x y
   have h25 : sqSum 4 (-3) = 25 := by unfold sqSum; norm_num
-  linarith
+  rw [h25] at h
+  have heq : (4 * x - 3 * y) * (4 * x - 3 * y) = (4 * x + (-3) * y) * (4 * x + (-3) * y) := by ring
+  rw [heq]
+  exact h
 
 theorem tst_sqSum_add_eq_zero_iff (a b : Int) : sqSum a b = 0 ↔ a = 0 ∧ b = 0 := by
   constructor

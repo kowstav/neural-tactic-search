@@ -42,7 +42,6 @@ theorem val_sumList_append_reverse (xs ys : List Nat) : sumList (xs ++ ys).rever
 
 theorem val_sumList_map_scaleAdd_append (xs ys : List Nat) (a b : Nat) : sumList ((xs ++ ys).map (scaleAdd a b)) = a * (sumList xs + sumList ys) + b * (xs.length + ys.length) := by
   rw [lst_sumList_map_scaleAdd, lst_sumList_append, List.length_append]
-  ring
 
 theorem val_doubleAdd_sumList_append (xs ys : List Nat) (b : Nat) : doubleAdd (sumList (xs ++ ys)) b = 2 * sumList xs + 2 * sumList ys + b := by
   rw [lst_sumList_append]
@@ -80,7 +79,8 @@ theorem val_arithSum_oddSum_rel (n : Nat) : oddSum n + n = 2 * arithSum n := by
 theorem val_cauchy_sq_bound (x y : Int) : (3 * x + 4 * y) * (3 * x + 4 * y) ≤ 25 * sqSum x y := by
   have h := alg_cauchy_2d 3 4 x y
   have h25 : sqSum 3 4 = 25 := by unfold sqSum; norm_num
-  linarith
+  rw [h25] at h
+  exact h
 
 theorem val_scale_oddSum (n c : Nat) : pairWeight c (oddSum n) 0 = c * (n * n) := by
   unfold pairWeight
