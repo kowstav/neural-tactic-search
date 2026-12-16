@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+lean/.lake/build/
+lean/.lake/packages/
+*.tar.gz
+*.pt
+*.bin
+checkpoints/*/optimizer.pt
+checkpoints/*/rng_state*.pth
+checkpoints/*/scheduler.pt
+checkpoints/*/training_args.bin
+scratch/

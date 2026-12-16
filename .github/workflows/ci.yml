@@ -1,0 +1,112 @@
+name: Neural Tactic Search CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  python-unit-and-lora-ci:
+    name: Python Unit Tests & Tiny-CI LoRA/Search Pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU PyTorch, Transformers, PEFT & pytest
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers peft accelerate numpy pytest
+          pip install -e . --no-deps
+
+      - name: Run full pytest suite (including tiny-ci LoRA & adversarial verifier)
+        run: |
+          PYTHONPATH=src pytest -v tests/
+
+  lean-verify-and-eval:
+    name: Lean 4 + Mathlib Trace, Leakage Audit, Adversarial Kernel Checks & REPL Eval
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU PyTorch & numpy for dataset/retrieval/eval
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers peft accelerate numpy
+          pip install -e . --no-deps
+
+      - name: Install elan and Lean toolchain
+        run: |
+          set -euo pipefail
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore Lean .lake and Mathlib cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake
+            ~/.elan
+          key: lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml') }}
+          restore-keys: |
+            lean-${{ runner.os }}-
+
+      - name: Fetch Mathlib cache and build TacticBench + trace_corpus + tactic_repl
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          elan show
+          lake update || true
+          lake exe cache get || true
+          lake build
+
+      - name: Audit corpus and trace proof transitions into JSONL
+        run: |
+          chmod +x lean/scripts/audit_corpus.sh
+          bash lean/scripts/audit_corpus.sh
+
+      - name: Build permissioned splits and run leakage audit
+        run: |
+          PYTHONPATH=src python3 -m tactic_search.dataset.builder --corpus data/traced_corpus.jsonl --premises data/premise_catalog.jsonl --out splits/split_manifest.json
+          PYTHONPATH=src python3 -m tactic_search.dataset.leakage_audit --manifest splits/split_manifest.json --out artifacts/leakage_audit.json
+
+      - name: Run 4 adversarial verification checks against real Lean 4 kernel REPL
+        run: |
+          PYTHONPATH=src python3 -m tactic_search.search.verifier --lean-dir lean --manifest splits/split_manifest.json --out artifacts/adversarial_audit.json
+
+      - name: Run retrieval-only baseline evaluation against real Lean 4 kernel REPL
+        run: |
+          PYTHONPATH=src python3 -m tactic_search.eval.benchmark --manifest splits/split_manifest.json --lean-dir lean --out-dir artifacts --variants retrieval-only --max-tokens 512 --max-time-s 15 --max-expansions 48 --beam-width 4
+
+      - name: Upload traced corpus, manifest, audits & REPL proof traces
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-traced-and-eval-artifacts
+          path: |
+            data/traced_corpus.jsonl
+            data/premise_catalog.jsonl
+            splits/split_manifest.json
+            artifacts/leakage_audit.json
+            artifacts/adversarial_audit.json
+            artifacts/eval_summary.json
+            artifacts/traces_*.jsonl
+
+      - name: Save Lean .lake cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake
+            ~/.elan
+          key: lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml') }}-${{ github.run_id }}
