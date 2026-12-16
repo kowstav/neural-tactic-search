@@ -191,9 +191,33 @@ class LeanReplClient:
 
         if raw is None:
             self.close()
-            raise RuntimeError("Lean REPL exited unexpectedly")
+            if cmd == "ping":
+                raise RuntimeError("Lean REPL exited unexpectedly")
+            return {
+                "ok": False,
+                "solved": False,
+                "statement_correct": False,
+                "proof_valid": False,
+                "provenance_ok": True,
+                "fully_verified": False,
+                "error": "Lean REPL exited unexpectedly (restarting)",
+            }
 
-        resp = json.loads(raw)
+        try:
+            resp = json.loads(raw)
+        except json.JSONDecodeError:
+            self.close()
+            if cmd == "ping":
+                raise RuntimeError(f"Invalid JSON from Lean REPL ping: {raw!r}")
+            return {
+                "ok": False,
+                "solved": False,
+                "statement_correct": False,
+                "proof_valid": False,
+                "provenance_ok": True,
+                "fully_verified": False,
+                "error": f"Invalid JSON from Lean REPL: {raw[:120]!r}",
+            }
         if cmd in ("step", "replay_verify") and imp_key:
             self._seen_import_keys.add(imp_key)
         return resp

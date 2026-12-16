@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
 import torch
+from transformers import AutoTokenizer
 
 from ..lean_client import LeanReplClient, MockLeanReplClient, ReplProtocol
 from ..retrieval.baseline import RetrievalOnlyGenerator
@@ -125,7 +126,12 @@ def run_full_benchmark(
     out_dir.mkdir(parents=True, exist_ok=True)
     shared_tok = None
     if any(v in variants for v in ("base-zero-shot", "sft-lora", "vf-search-lora")):
-        _, shared_tok = load_base_and_tokenizer(model_id, device=device, tiny_ci=tiny_ci)
+        if tiny_ci or model_id == "tiny-ci":
+            _, shared_tok = load_base_and_tokenizer(model_id, device=device, tiny_ci=tiny_ci)
+        else:
+            shared_tok = AutoTokenizer.from_pretrained(model_id)
+            if shared_tok.pad_token_id is None:
+                shared_tok.pad_token = shared_tok.eos_token
 
     count_tokens_fn = (
         (lambda s: max(1, len(shared_tok.encode(s, add_special_tokens=False))))

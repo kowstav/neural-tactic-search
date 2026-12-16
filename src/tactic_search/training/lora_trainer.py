@@ -25,7 +25,7 @@ class TrainConfig:
     epochs: int = 3
     batch_size: int = 4
     lr: float = 3e-4
-    max_seq_len: int = 448
+    max_seq_len: int = 704
     lora_r: int = 8
     lora_alpha: int = 16
     lora_dropout: float = 0.05
@@ -272,23 +272,27 @@ def collect_verifier_filtered_traces(
 
     verified_examples: List[dict] = []
     solved_count = 0
-    for thm in candidates:
+    for idx, thm in enumerate(candidates, 1):
         res = searcher.search_theorem(thm)
-        if not (res.solved and res.fully_verified and res.statement_correct and res.proof_valid and res.provenance_ok):
-            continue
-        solved_count += 1
-        permitted = thm["permitted_premises"]
-        for step in res.trace:
-            retrieved = retriever.retrieve(step["goal_before"], permitted, top_k=budget.top_k_premises)
-            prompt = format_tactic_prompt(step["goal_before"], retrieved, include_premises=True)
-            verified_examples.append(
-                {
-                    "full_name": thm["full_name"],
-                    "prompt": prompt,
-                    "target": step["tactic"],
-                    "retrieved_premises": [p.full_name for p in retrieved],
-                    "source": "verifier_filtered_search",
-                }
+        if res.solved and res.fully_verified and res.statement_correct and res.proof_valid and res.provenance_ok:
+            solved_count += 1
+            permitted = thm["permitted_premises"]
+            for step in res.trace:
+                retrieved = retriever.retrieve(step["goal_before"], permitted, top_k=budget.top_k_premises)
+                prompt = format_tactic_prompt(step["goal_before"], retrieved, include_premises=True)
+                verified_examples.append(
+                    {
+                        "full_name": thm["full_name"],
+                        "prompt": prompt,
+                        "target": step["tactic"],
+                        "retrieved_premises": [p.full_name for p in retrieved],
+                        "source": "verifier_filtered_search",
+                    }
+                )
+        if idx % 10 == 0 or idx == len(candidates):
+            print(
+                f"[vf-collect] [{idx}/{len(candidates)}] solved={solved_count} examples={len(verified_examples)}",
+                flush=True,
             )
 
     stats = {
