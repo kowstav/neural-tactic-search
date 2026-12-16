@@ -140,7 +140,7 @@ def load_base_and_tokenizer(
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
-    dtype = torch.float16 if device.startswith("cuda") else torch.float32
+    dtype = torch.float32
     model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype).to(device)
     return model, tokenizer
 

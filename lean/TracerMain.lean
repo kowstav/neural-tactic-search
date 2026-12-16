@@ -134,9 +134,11 @@ def formatGoals (goals : List MVarId) : MetaM String := do
   return String.intercalate "\n\n" parts.toList
 
 def runCore (env : Environment) (currNs : Name) (openNs : Array Name) (x : CoreM α) : IO (Except String α) := do
+  let initHB ← IO.getNumHeartbeats
   let ctx : Core.Context := {
     fileName := "<tracer>"
     fileMap := FileMap.ofString ""
+    initHeartbeats := initHB
     maxHeartbeats := 400000000
     currNamespace := currNs
     openDecls := openNs.toList.map (fun ns => OpenDecl.simple ns [])

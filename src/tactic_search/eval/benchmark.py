@@ -63,7 +63,17 @@ def evaluate_variant(
     train_wall_s: float = 0.0,
 ) -> dict:
     searcher = BestFirstSearcher(repl=repl, retriever=retriever, propose_fn=propose_fn, budget=budget)
-    results: List[SearchResult] = [searcher.search_theorem(thm) for thm in theorems]
+    results: List[SearchResult] = []
+    n_total = len(theorems)
+    for idx, thm in enumerate(theorems, 1):
+        res = searcher.search_theorem(thm)
+        results.append(res)
+        print(
+            f"[eval:{variant}] [{idx}/{n_total}] {thm['short_name']}: "
+            f"solved={res.fully_verified} mode={res.failure_mode} "
+            f"att={res.attempts} exp={res.expansions} tok={res.tokens_used} t={res.wall_time_s}s",
+            flush=True,
+        )
 
     if traces_out is not None:
         traces_out.parent.mkdir(parents=True, exist_ok=True)
@@ -205,6 +215,9 @@ def run_full_benchmark(
                     max_theorems=40 if tiny_ci else None,
                 )
                 train_logs["vf_collection"] = vf_collect_stats
+                del sft_gen
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
                 combined = list(sft_examples) + list(vf_examples)
                 vf_dir = checkpoints_dir / "vf-search-lora"
                 vf_info = train_lora_adapter(

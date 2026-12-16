@@ -27,10 +27,12 @@ def loadEnvForImports (cache : EnvCache) (modStrs : Array String) : IO Environme
   return env
 
 def runCore (env : Environment) (openNs : Array String) (x : CoreM α) : IO (Except String α) := do
+  let initHB ← IO.getNumHeartbeats
   let ctx : Core.Context := {
     fileName := "<repl>"
     fileMap := FileMap.ofString ""
-    maxHeartbeats := 200000000
+    initHeartbeats := initHB
+    maxHeartbeats := 25000000
     openDecls := openNs.toList.filterMap (fun s =>
       if s.startsWith "TacticBench." then some (OpenDecl.simple s.toName []) else none)
   }

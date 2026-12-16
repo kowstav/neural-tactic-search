@@ -32,6 +32,7 @@ jobs:
   lean-verify-and-eval:
     name: Lean 4 + Mathlib Trace, Leakage Audit, Adversarial Kernel Checks & REPL Eval
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -86,6 +87,9 @@ jobs:
           PYTHONPATH=src python3 -m tactic_search.search.verifier --lean-dir lean --manifest splits/split_manifest.json --out artifacts/adversarial_audit.json
 
       - name: Run retrieval-only baseline evaluation against real Lean 4 kernel REPL
+        timeout-minutes: 10
+        env:
+          PYTHONUNBUFFERED: "1"
         run: |
           PYTHONPATH=src python3 -m tactic_search.eval.benchmark --manifest splits/split_manifest.json --lean-dir lean --out-dir artifacts --variants retrieval-only --max-tokens 512 --max-time-s 15 --max-expansions 48 --beam-width 4
 
