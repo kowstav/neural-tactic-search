@@ -22,7 +22,7 @@ def loadEnvForImports (cache : EnvCache) (modStrs : Array String) : IO Environme
     if k == key then
       return env
   let imports := modStrs.map (fun s => { module := s.toName : Import })
-  let env ← importModules imports {} (trustLevel := 0)
+  let env ← importModules imports {} (trustLevel := 0) (loadExts := true)
   cache.modify (·.push (key, env))
   return env
 

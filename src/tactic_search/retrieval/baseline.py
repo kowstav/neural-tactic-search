@@ -34,6 +34,7 @@ class RetrievalOnlyGenerator:
             candidates.append((f"have h := {name}", math.log(0.26) - decay))
 
         if "→" in goal_state or "∀" in goal_state:
+            candidates.append(("intros", math.log(0.75)))
             candidates.append(("intro h", math.log(0.38)))
         if "∧" in goal_state or "↔" in goal_state:
             candidates.append(("constructor", math.log(0.34)))

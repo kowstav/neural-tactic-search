@@ -41,6 +41,45 @@ def parseHeaderTag (lines : Array String) (prefixTag : String) (defaultVal : Str
       return trimStr (String.ofList (s.toList.drop prefixTag.length))
   return defaultVal
 
+def extractBinderNames (afterName : String) : Array String := Id.run do
+  let mut names : Array String := #[]
+  let mut depth : Nat := 0
+  let mut inGroup : Bool := false
+  let mut buf : List Char := []
+  for c in afterName.toList do
+    if depth == 0 then
+      if c == ':' then
+        break
+      else if c == '(' || c == '{' then
+        depth := 1
+        inGroup := true
+        buf := []
+      else if c == '[' then
+        depth := 1
+        inGroup := false
+        buf := []
+    else
+      if c == '(' || c == '{' || c == '[' then
+        depth := depth + 1
+        if inGroup then buf := buf ++ [c]
+      else if c == ')' || c == '}' || c == ']' then
+        depth := depth - 1
+        if depth == 0 then
+          if inGroup then
+            let grp := String.ofList buf
+            let lhs := (grp.splitOn ":").headD ""
+            for tok in lhs.splitOn " " do
+              let t := trimStr tok
+              if !t.isEmpty && t != "_" then
+                names := names.push t
+          inGroup := false
+          buf := []
+        else
+          if inGroup then buf := buf ++ [c]
+      else
+        if inGroup then buf := buf ++ [c]
+  return names
+
 def parseModuleSource (modName : Name) (relPath : System.FilePath) (content : String) : ModuleSpec := Id.run do
   let lines := (content.splitOn "\n").toArray.map (fun l => l.replace "\r" "")
   let timestamp := parseHeaderTag lines "-- MODULE_TIMESTAMP:" "2025-01-01"
@@ -54,7 +93,11 @@ def parseModuleSource (modName : Name) (relPath : System.FilePath) (content : St
       let rest := trimStr (String.ofList (trimmed.toList.drop "theorem ".length))
       let parts := rest.splitOn " "
       let shortName := parts.headD "unknown"
+      let afterName := trimStr (String.ofList (rest.toList.drop shortName.length))
+      let binderNames := extractBinderNames afterName
       let mut tacs : Array String := #[]
+      if !binderNames.isEmpty then
+        tacs := tacs.push ("intro " ++ String.intercalate " " binderNames.toList)
       i := i + 1
       while _h2 : i < lines.size do
         let l2 := lines[i]
@@ -197,7 +240,7 @@ unsafe def main (args : List String) : IO UInt32 := do
 
   Lean.initSearchPath (← Lean.findSysroot)
   Lean.enableInitializersExecution
-  let env ← Lean.importModules #[{ module := `TacticBench }] {} (trustLevel := 0)
+  let env ← Lean.importModules #[{ module := `TacticBench }] {} (trustLevel := 0) (loadExts := true)
 
   let mut corpusLines : Array String := #[]
   let mut premiseLines : Array String := #[]
