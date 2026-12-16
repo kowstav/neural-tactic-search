@@ -104,7 +104,7 @@ def runTacticSequence (env : Environment) (openNs : Array String) (stmtStr : Str
         let rem ← Tactic.run mvar.mvarId! do
           for tacStx in tacStxs do
             Tactic.evalTactic tacStx
-        let gStr ← liftMetaM (formatGoals rem)
+        let gStr : String ← liftM (formatGoals rem)
         let pf ← instantiateMVars (mkMVar mvar.mvarId!)
         return (ty, rem, gStr, pf)
     )
@@ -248,7 +248,7 @@ def handleRequest (cache : EnvCache) (line : String) : IO Json := do
 
 end TacticRepl
 
-def main : IO UInt32 := do
+unsafe def main : IO UInt32 := do
   Lean.initSearchPath (← Lean.findSysroot)
   Lean.enableInitializersExecution
   let cache ← IO.mkRef (#[] : Array (String × Environment))

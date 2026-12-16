@@ -1,6 +1,5 @@
 -- MODULE_TIMESTAMP: 2025-03-20
 -- SPLIT: train
-import Mathlib.Tactic.Omega
 import Mathlib.Tactic.Ring
 import TacticBench.Foundations
 import TacticBench.NatArith

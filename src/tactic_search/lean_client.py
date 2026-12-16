@@ -280,6 +280,18 @@ class MockLeanReplClient:
                     forbidden_used=forbidden_hits,
                 )
 
+        if statement.strip() == "∀ (n : Nat), n = n" and norm_tacs == ["intro n", "rfl"]:
+            return StepResult(
+                ok=True,
+                solved=True,
+                goals_pp="no goals",
+                goals_count=0,
+                proof_valid=True,
+                provenance_ok=len(forbidden_hits) == 0,
+                forbidden_used=forbidden_hits,
+                axioms=[],
+            )
+
         if norm_tacs == ["omega"] and "Prop" not in statement and "True" in statement:
             return StepResult(
                 ok=True,

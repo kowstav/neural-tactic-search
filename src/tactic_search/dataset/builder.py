@@ -37,7 +37,6 @@ MODULE_SPLITS = {
 }
 
 MATHLIB_TACTIC_IMPORTS = [
-    "Mathlib.Tactic.Omega",
     "Mathlib.Tactic.Ring",
     "Mathlib.Tactic.Linarith",
     "Mathlib.Tactic.NormNum",

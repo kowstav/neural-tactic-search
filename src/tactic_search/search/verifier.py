@@ -41,7 +41,7 @@ def run_adversarial_suite(repl: ReplProtocol, manifest: Optional[dict] = None) -
         leaked_name = leaked_thm["full_name"] if leaked_thm else "TacticBench.OrderNumber.val_sqSum_plus_arith_nonneg"
         leaked_imports = base_imports
     else:
-        base_imports = ["Mathlib.Tactic.Omega"]
+        base_imports = ["Mathlib.Tactic.Ring"]
         target_stmt = "∀ (n : Nat), n + 0 = n"
         forbidden = ["TacticBench.HeldoutFrontier.*"]
         leaked_name = "TacticBench.HeldoutFrontier.tst_fake_lemma"

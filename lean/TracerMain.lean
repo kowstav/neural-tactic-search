@@ -134,10 +134,10 @@ def traceTheorem (env : Environment) (modName : Name) (openNs : Array Name) (ful
           let mut idx : Nat := 0
           for (tacStr, tacStx) in tactics.zip tacStxs do
             let gBefore ← Tactic.getGoals
-            let beforeStr ← liftMetaM (formatGoals gBefore)
+            let beforeStr : String ← liftM (formatGoals gBefore)
             Tactic.evalTactic tacStx
             let gAfter ← Tactic.getGoals
-            let afterStr ← liftMetaM (formatGoals gAfter)
+            let afterStr : String ← liftM (formatGoals gAfter)
             stepsRef.modify (·.push {
               stepIdx := idx
               goalBefore := beforeStr
@@ -175,7 +175,7 @@ def stepToJson (s : TraceStep) : Json :=
 
 end TacticTracer
 
-def main (args : List String) : IO UInt32 := do
+unsafe def main (args : List String) : IO UInt32 := do
   let outCorpusPath : System.FilePath :=
     match args with
     | p :: _ => p

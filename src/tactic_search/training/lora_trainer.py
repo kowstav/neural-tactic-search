@@ -74,6 +74,22 @@ def _collate_fn(pad_id: int):
     return _collate
 
 
+def _bytes_to_unicode_map() -> dict[int, str]:
+    bs = (
+        list(range(ord("!"), ord("~") + 1))
+        + list(range(ord("¡"), ord("¬") + 1))
+        + list(range(ord("®"), ord("ÿ") + 1))
+    )
+    cs = list(bs)
+    n = 0
+    for b in range(256):
+        if b not in bs:
+            bs.append(b)
+            cs.append(256 + n)
+            n += 1
+    return dict(zip(bs, [chr(x) for x in cs]))
+
+
 def _build_tiny_ci_model_and_tokenizer(save_vocab_dir: Optional[Path] = None):
     """Build a tiny deterministic byte-level GPT-2 model for CPU CI testing."""
     del save_vocab_dir
@@ -81,11 +97,10 @@ def _build_tiny_ci_model_and_tokenizer(save_vocab_dir: Optional[Path] = None):
     from tokenizers.models import WordLevel
     from tokenizers.pre_tokenizers import ByteLevel
     from transformers import GPT2Config, GPT2LMHeadModel, PreTrainedTokenizerFast
-    from transformers.models.gpt2.tokenization_gpt2 import bytes_to_unicode
 
     vocab = {"<pad>": 0, "<eos>": 1, "<unk>": 2}
     idx = 3
-    for tok in bytes_to_unicode().values():
+    for tok in _bytes_to_unicode_map().values():
         if tok not in vocab:
             vocab[tok] = idx
             idx += 1

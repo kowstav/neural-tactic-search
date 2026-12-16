@@ -1,6 +1,5 @@
 -- MODULE_TIMESTAMP: 2025-02-14
 -- SPLIT: train
-import Mathlib.Tactic.Omega
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

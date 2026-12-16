@@ -1,6 +1,5 @@
 -- MODULE_TIMESTAMP: 2025-10-01
 -- SPLIT: test
-import Mathlib.Tactic.Omega
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

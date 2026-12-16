@@ -1,6 +1,5 @@
 -- MODULE_TIMESTAMP: 2025-07-18
 -- SPLIT: val
-import Mathlib.Tactic.Omega
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
