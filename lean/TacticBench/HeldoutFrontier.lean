@@ -57,7 +57,8 @@ theorem tst_cubeSum_neg_cancel (a : Int) : cubeSum a (-a) = 0 := by
 theorem tst_arithSum_square_diff (n : Nat) : arithSum (n + 1) * arithSum (n + 1) - arithSum n * arithSum n = (n + 1) * (n + 1) * (n + 1) := by
   have h1 := nat_arithSum_double (n + 1)
   have h2 := nat_arithSum_double n
-  zify [nat_arithSum_mono_step n] at *
+  have hsq : arithSum n * arithSum n ≤ arithSum (n + 1) * arithSum (n + 1) := Nat.mul_le_mul (nat_arithSum_mono_step n) (nat_arithSum_mono_step n)
+  zify [hsq] at h1 h2 ⊢
   nlinarith
 
 theorem tst_linBlend_sum_zero (a b c : Int) : linBlend a b c + linBlend (-a) (-b) (-c) = 0 := by

@@ -52,7 +52,8 @@ theorem nat_add_sq_identity (a b : Nat) : (a + b) * (a + b) = a * a + 2 * a * b 
 
 theorem nat_diff_sq_identity (a b : Nat) : a ≤ b → b * b - a * a = (b - a) * (b + a) := by
   intro h
-  zify [h]
+  have h2 : a * a ≤ b * b := Nat.mul_le_mul h h
+  zify [h, h2]
   ring
 
 theorem nat_mul_cancel_add (a b c : Nat) : a + b = a + c → b = c := by
